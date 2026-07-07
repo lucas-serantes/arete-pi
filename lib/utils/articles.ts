@@ -14,6 +14,13 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "")
 }
 
+export function formatAuthors(authorName: string, coAuthors?: string | null): string {
+  const names = [authorName, ...(coAuthors?.split(",").map((n) => n.trim()).filter(Boolean) ?? [])]
+  if (names.length <= 1) return names[0] ?? ""
+  if (names.length === 2) return `${names[0]} y ${names[1]}`
+  return `${names.slice(0, -1).join(", ")} y ${names[names.length - 1]}`
+}
+
 export const categoryColors: Record<string, string> = {
   "Caso de Estudio": "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300",
   "Actualización Normativa": "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-300",

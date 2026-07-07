@@ -11,11 +11,11 @@ import { getArticleCategories } from "@/lib/actions/categories"
 import { ArticulosClient } from "./articulos-client"
 
 export const metadata: Metadata = {
-  title: "Articulos de autoria | ARETÉ Proyectos Inmobiliarios",
+  title: "Artículos de autoría | ARETÉ Proyectos Inmobiliarios",
   description:
     "Reflexiones, análisis y casos de estudio sobre normativa urbana y desarrollo inmobiliario en la Ciudad de Buenos Aires.",
   openGraph: {
-    title: "Articulos de autoria | ARETÉ Proyectos Inmobiliarios",
+    title: "Artículos de autoría | ARETÉ Proyectos Inmobiliarios",
     description:
       "Reflexiones, análisis y casos de estudio sobre normativa urbana y desarrollo inmobiliario en Buenos Aires.",
   },
@@ -38,7 +38,7 @@ export default async function ArticulosPage() {
       {/* Hero */}
       <section className="pt-32 pb-16 px-6 lg:px-12">
         <div className="max-w-5xl">
-          <span className="text-xs uppercase tracking-[0.3em] text-accent">Opinion profesional</span>
+          <span className="text-xs uppercase tracking-[0.3em] text-accent">Opinión profesional</span>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl mt-4 text-balance max-w-3xl">
             Artículos de autoría
           </h1>

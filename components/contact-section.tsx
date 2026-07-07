@@ -130,7 +130,7 @@ export function ContactSection() {
               >
                 <option value="">Seleccione una opción</option>
                 <option value="desarrollador">Desarrollador inmobiliario</option>
-                <option value="inversor">Inversor</option>
+                <option value="propietario">Propietario</option>
                 <option value="arquitecto">Arquitecto / Estudio</option>
                 <option value="vecino">Vecino / Asociación vecinal</option>
                 <option value="otro">Otro</option>

@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, Search, X } from "lucide-react"
 import type { ArticleWithCategory } from "@/lib/types"
+import { formatAuthors } from "@/lib/utils/articles"
 
 const categoryColors: Record<string, string> = {
   "Caso de Estudio": "bg-accent text-accent-foreground",
@@ -105,7 +106,7 @@ export function ArticulosClient({
                   </p>
                   <div className="flex items-center gap-4 mt-2">
                     <span className="text-sm text-foreground font-medium">
-                      {featuredArticle.author_name}
+                      {formatAuthors(featuredArticle.author_name, featuredArticle.co_authors)}
                     </span>
                     <span className="text-muted-foreground">|</span>
                     <time className="text-sm text-muted-foreground">
@@ -225,7 +226,7 @@ export function ArticulosClient({
                     </p>
                     <div className="flex items-center gap-3 mt-4">
                       <span className="text-xs text-foreground font-medium">
-                        {article.author_name}
+                        {formatAuthors(article.author_name, article.co_authors)}
                       </span>
                       <span className="text-muted-foreground text-xs">|</span>
                       <time className="text-xs text-muted-foreground">

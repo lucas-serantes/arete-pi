@@ -36,6 +36,15 @@ export function FAQSection() {
       .then(({ data }) => setFaqs(data ?? []))
   }, [])
 
+  // The section mounts only after faqs load, so the browser's automatic
+  // scroll-to-#faq (triggered right after navigation) can fire before this
+  // element exists. Retry it manually once the data — and the section — is ready.
+  useEffect(() => {
+    if (faqs.length > 0 && window.location.hash === "#faq") {
+      document.getElementById("faq")?.scrollIntoView()
+    }
+  }, [faqs.length])
+
   const categories = ["all", ...Array.from(new Set(faqs.map((f) => f.category)))]
   const filtered = activeCategory === "all" ? faqs : faqs.filter((f) => f.category === activeCategory)
 

@@ -6,6 +6,7 @@ import Image from "next/image"
 import { ArrowLeft, Download, Paperclip, ExternalLink } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { formatAuthors } from "@/lib/utils/articles"
 
 import type { Article, ArticleCategory } from "@/lib/supabase/types"
 
@@ -35,6 +36,7 @@ type OtherArticle = {
   featured_image: string | null
   created_at: string
   author_name: string
+  co_authors: string | null
   article_categories: { id: string; name: string; slug: string }[] | null
 }
 
@@ -99,7 +101,7 @@ export default async function ArticlePage({
 
   const { data: otherArticles } = await supabase
     .from("articles")
-    .select("id, title, slug, excerpt, featured_image, created_at, author_name, article_categories(id, name, slug)")
+    .select("id, title, slug, excerpt, featured_image, created_at, author_name, co_authors, article_categories(id, name, slug)")
     .eq("published", true)
     .neq("slug", slug)
     .order("created_at", { ascending: false })
@@ -140,8 +142,7 @@ export default async function ArticlePage({
               <div>
                 <span className="text-sm text-muted-foreground">Escrito por</span>
                 <p className="text-foreground font-medium mt-0.5">
-                  {article.author_name}
-                  {article.co_authors && ` y ${article.co_authors}`}
+                  {formatAuthors(article.author_name, article.co_authors)}
                 </p>
                 {article.author_role && <p className="text-sm text-muted-foreground">{article.author_role}</p>}
               </div>
@@ -254,7 +255,7 @@ export default async function ArticlePage({
                         {other.title}
                       </h3>
                       <div className="flex items-center gap-2 mt-3">
-                        <span className="text-xs font-medium text-foreground">{other.author_name}</span>
+                        <span className="text-xs font-medium text-foreground">{formatAuthors(other.author_name, other.co_authors)}</span>
                         <span className="text-muted-foreground text-xs">|</span>
                         <time className="text-xs text-muted-foreground">{formatDate(other.created_at)}</time>
                       </div>

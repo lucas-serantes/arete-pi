@@ -14,7 +14,6 @@ export default function NormativaPage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("all")
-  const [selectedType, setSelectedType] = useState("all")
   const [selectedYear, setSelectedYear] = useState("all")
 
   useEffect(() => {
@@ -25,21 +24,10 @@ export default function NormativaPage() {
           .from("normativa")
           .select("*, normativa_categories(id, name, slug)")
           .eq("published", true)
-          .order("created_at", { ascending: false }),
-        supabase.from("normativa_categories").select("*"),
+          .order("created_at", { ascending: true }),
+        supabase.from("normativa_categories").select("*").order("created_at", { ascending: true }),
       ])
-      
-      // Reorder categories: Código Urbanístico, Código de Edificación, Planillas, Varios
-      const categoryOrder = ["Codigo Urbanistico", "Codigo de Edificacion", "Planillas", "Varios"]
-      if (cats) {
-        cats.sort((a, b) => {
-          const aIndex = categoryOrder.findIndex(name => a.name.includes(name.replace("ó", "o").replace("á", "a")))
-          const bIndex = categoryOrder.findIndex(name => b.name.includes(name.replace("ó", "o").replace("á", "a")))
-          if (aIndex === -1) return 1
-          if (bIndex === -1) return -1
-          return aIndex - bIndex
-        })
-      }
+
       setNormativa(norm ?? [])
       setCategories(cats ?? [])
       setLoading(false)
@@ -61,18 +49,16 @@ export default function NormativaPage() {
         (n.description ?? "").toLowerCase().includes(q) ||
         n.tags?.some((t) => t.toLowerCase().includes(q))
       const matchCat = selectedCategory === "all" || n.category_id === selectedCategory
-      const matchType = selectedType === "all" || n.type === selectedType
       const matchYear = selectedYear === "all" || String(n.year) === selectedYear
-      return matchSearch && matchCat && matchType && matchYear
+      return matchSearch && matchCat && matchYear
     })
-  }, [normativa, search, selectedCategory, selectedType, selectedYear])
+  }, [normativa, search, selectedCategory, selectedYear])
 
-  const hasFilters = search || selectedCategory !== "all" || selectedType !== "all" || selectedYear !== "all"
+  const hasFilters = search || selectedCategory !== "all" || selectedYear !== "all"
 
   const clearFilters = () => {
     setSearch("")
     setSelectedCategory("all")
-    setSelectedType("all")
     setSelectedYear("all")
   }
 
@@ -130,15 +116,6 @@ export default function NormativaPage() {
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
-              </select>
-              <select
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value)}
-                className="text-sm border border-border bg-background text-foreground px-3 py-2 focus:outline-none focus:ring-1 focus:ring-accent"
-              >
-                <option value="all">Todos los tipos</option>
-                <option value="pdf">PDF</option>
-                <option value="link">Enlace</option>
               </select>
               {years.length > 0 && (
                 <select

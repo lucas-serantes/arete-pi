@@ -5,7 +5,7 @@ const items = [
   "ONGs",
   "Asociaciones Vecinales",
   "Codigo Urbanistico",
-  "Factibilidad",
+  "Factibilidades",
   "Tramites GCBA",
 ]
 

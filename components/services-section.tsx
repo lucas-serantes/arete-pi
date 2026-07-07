@@ -31,8 +31,8 @@ const services = [
     number: "04",
     title: "Tramitación y Registración de Obras",
     description:
-      "Gestionamos la presentación de planos y documentación de obras nuevas ante la DGROC (Dirección General de Registro de Obras y Catastro) del Gobierno de la Ciudad de Buenos Aires. Acompañamos su expediente en cada etapa del proceso administrativo —desde la presentación inicial hasta la obtención de la registración— asegurando seguimiento, asesoramiento y resolución de observaciones.",
-    includes: ["Presentación ante DGROC", "Acompañamiento integral del expediente", "Seguimiento hasta la obtención del permiso para construir"],
+      "Gestionamos la presentación de planos y documentación de obras nuevas ante la DGIUR (Dirección General de Interpretación Urbanística) y DGROC (Dirección General de Registro de Obras y Catastro) del Gobierno de la Ciudad de Buenos Aires. Acompañamos su expediente en cada etapa del proceso administrativo —desde la presentación inicial hasta la obtención de la registración— asegurando seguimiento, asesoramiento y resolución de observaciones.",
+    includes: ["Presentación ante DGIUR y DGROC", "Acompañamiento integral del expediente", "Seguimiento hasta la obtención del permiso para construir"],
   },
   {
     number: "05",

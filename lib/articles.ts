@@ -1,8 +1,8 @@
-export type ArticleCategory = 
+export type ArticleCategory =
   | "Caso de Estudio"
-  | "Actualizacion Normativa"
+  | "Actualización Normativa"
   | "Noticias"
-  | "Opinion"
+  | "Opinión"
   | "Insight"
 
 export interface Article {
@@ -58,7 +58,7 @@ Los proyectos con planos ya visados mantienen sus derechos adquiridos. Sin embar
 
 La complejidad del marco normativo actual hace imprescindible contar con asesoramiento especializado para maximizar el potencial de cada proyecto inmobiliario.
     `,
-    category: "Actualizacion Normativa",
+    category: "Actualización Normativa",
     date: "2024-02-15",
     author: "Arq. Maria Elena Gonzalez",
     image: "/images/hero-buenos-aires.jpg",
@@ -173,7 +173,7 @@ Se anticipan modificaciones en:
 3. Evaluar las infraestructuras de transporte y servicios
 4. Consultar especialistas en factibilidad
     `,
-    category: "Opinion",
+    category: "Opinión",
     date: "2024-02-01",
     author: "Arq. Maria Elena Gonzalez",
     image: "/images/project-torre-verde.jpg"
@@ -213,7 +213,7 @@ Estos cambios afectan:
 
 Es fundamental incorporar estos requisitos desde el anteproyecto para evitar modificaciones costosas en etapas avanzadas.
     `,
-    category: "Actualizacion Normativa",
+    category: "Actualización Normativa",
     date: "2024-01-20",
     author: "Arq. Maria Elena Gonzalez"
   },
