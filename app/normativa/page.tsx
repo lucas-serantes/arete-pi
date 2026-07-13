@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/client"
 import type { Normativa, NormativaCategory } from "@/lib/supabase/types"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Search, FileText, Link2, File, X, ExternalLink, Download } from "lucide-react"
+import { Search, FileText, X, Download } from "lucide-react"
 import Link from "next/link"
 
 export default function NormativaPage() {
@@ -60,12 +60,6 @@ export default function NormativaPage() {
     setSearch("")
     setSelectedCategory("all")
     setSelectedYear("all")
-  }
-
-  const typeIcon = (type: string) => {
-    if (type === "pdf") return <FileText className="w-5 h-5 text-accent" />
-    if (type === "link") return <Link2 className="w-5 h-5 text-primary" />
-    return <File className="w-5 h-5 text-muted-foreground" />
   }
 
   return (
@@ -175,7 +169,7 @@ export default function NormativaPage() {
                   className="flex items-start gap-4 p-5 hover:bg-secondary/50 transition-colors group"
                 >
                   <div className="mt-0.5 shrink-0 w-9 h-9 bg-secondary flex items-center justify-center">
-                    {typeIcon(item.type)}
+                    <FileText className="w-5 h-5 text-accent" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-foreground group-hover:text-accent transition-colors leading-snug">
@@ -190,9 +184,6 @@ export default function NormativaPage() {
                           {(item as Normativa & { normativa_categories?: NormativaCategory }).normativa_categories!.name}
                         </span>
                       )}
-                      <span className="text-[10px] uppercase tracking-wide bg-accent/10 text-accent px-2 py-0.5">
-                        {item.type.toUpperCase()}
-                      </span>
                       {item.year && <span className="text-[10px] text-muted-foreground">{item.year}</span>}
                       {item.tags?.map((tag) => (
                         <span key={tag} className="text-[10px] text-muted-foreground border border-border px-1.5 py-0.5">
@@ -202,11 +193,7 @@ export default function NormativaPage() {
                     </div>
                   </div>
                   <div className="shrink-0 mt-0.5">
-                    {item.type === "pdf" || item.type === "doc" ? (
-                      <Download className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors" />
-                    ) : (
-                      <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors" />
-                    )}
+                    <Download className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
                 </a>
               ))}

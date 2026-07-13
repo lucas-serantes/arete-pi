@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import { createClient } from "@/lib/supabase/client"
 import type { Normativa, NormativaCategory } from "@/lib/supabase/types"
 import {
-  Plus, Pencil, Trash2, X, Check, Upload, Link2,
+  Plus, Pencil, Trash2, X, Check, Upload,
   Loader2, FileText, ExternalLink, Eye, EyeOff,
 } from "lucide-react"
 
@@ -12,7 +12,6 @@ type FormState = {
   title: string
   description: string
   category_id: string
-  type: "pdf" | "link" | "doc"
   url: string
   year: string
   tags: string
@@ -20,7 +19,7 @@ type FormState = {
 }
 
 const empty: FormState = {
-  title: "", description: "", category_id: "", type: "pdf",
+  title: "", description: "", category_id: "",
   url: "", year: new Date().getFullYear().toString(), tags: "", published: true,
 }
 
@@ -46,22 +45,10 @@ export function AdminNormativaManager() {
       supabase
         .from("normativa")
         .select("*, normativa_categories(id,name,slug)")
-        .order("created_at", { ascending: false }),
-      supabase.from("normativa_categories").select("*"),
+        .order("created_at", { ascending: true }),
+      supabase.from("normativa_categories").select("*").order("created_at", { ascending: true }),
     ])
-    
-    // Reorder categories: Código Urbanístico, Código de Edificación, Planillas, Varios
-    const categoryOrder = ["Codigo Urbanistico", "Codigo de Edificacion", "Planillas", "Varios"]
-    if (cats) {
-      cats.sort((a, b) => {
-        const aIndex = categoryOrder.findIndex(name => a.name.includes(name.replace("ó", "o").replace("á", "a")))
-        const bIndex = categoryOrder.findIndex(name => b.name.includes(name.replace("ó", "o").replace("á", "a")))
-        if (aIndex === -1) return 1
-        if (bIndex === -1) return -1
-        return aIndex - bIndex
-      })
-    }
-    
+
     setItems(norm ?? [])
     setCategories(cats ?? [])
     setLoading(false)
@@ -99,7 +86,7 @@ export function AdminNormativaManager() {
       title: form.title.trim(),
       description: form.description.trim() || null,
       category_id: form.category_id || null,
-      type: form.type,
+      type: "pdf" as const,
       url: form.url.trim(),
       year: form.year ? parseInt(form.year) : null,
       tags: form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
@@ -132,7 +119,6 @@ export function AdminNormativaManager() {
       title: item.title,
       description: item.description ?? "",
       category_id: item.category_id ?? "",
-      type: item.type,
       url: item.url,
       year: item.year?.toString() ?? "",
       tags: item.tags?.join(", ") ?? "",
@@ -159,12 +145,6 @@ export function AdminNormativaManager() {
     setForm(empty)
     setUploadedFileName("")
     setError("")
-  }
-
-  const typeIcon = (type: string) => {
-    if (type === "pdf") return <FileText className="w-4 h-4 text-accent" />
-    if (type === "link") return <Link2 className="w-4 h-4 text-primary" />
-    return <FileText className="w-4 h-4 text-muted-foreground" />
   }
 
   return (
@@ -237,19 +217,6 @@ export function AdminNormativaManager() {
               </select>
             </div>
 
-            <div>
-              <label className="text-xs uppercase tracking-wide text-muted-foreground mb-1 block">Tipo</label>
-              <select
-                value={form.type}
-                onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as FormState["type"] }))}
-                className="w-full px-3 py-2.5 border border-border bg-background text-sm focus:outline-none focus:ring-1 focus:ring-accent"
-              >
-                <option value="pdf">PDF</option>
-                <option value="link">Enlace externo</option>
-                <option value="doc">Documento</option>
-              </select>
-            </div>
-
             {/* File / URL toggle */}
             <div className="md:col-span-2">
               <div className="flex items-center justify-between mb-1">
@@ -284,7 +251,7 @@ export function AdminNormativaManager() {
                   <input
                     ref={fileRef}
                     type="file"
-                    accept=".pdf,.doc,.docx"
+                    accept=".pdf"
                     className="hidden"
                     onChange={handleFileUpload}
                   />
@@ -308,7 +275,7 @@ export function AdminNormativaManager() {
                       {uploading
                         ? <Loader2 className="w-4 h-4 animate-spin" />
                         : <Upload className="w-4 h-4" />}
-                      {uploading ? "Subiendo..." : "Hacer click para seleccionar un PDF o DOC"}
+                      {uploading ? "Subiendo..." : "Hacer click para seleccionar un PDF"}
                     </button>
                   )}
                 </div>
@@ -384,7 +351,7 @@ export function AdminNormativaManager() {
             return (
               <div key={item.id} className="flex items-start gap-3 p-4 hover:bg-secondary/30 transition-colors">
                 <div className="mt-0.5 shrink-0 w-8 h-8 bg-secondary flex items-center justify-center">
-                  {typeIcon(item.type)}
+                  <FileText className="w-4 h-4 text-accent" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
@@ -398,7 +365,6 @@ export function AdminNormativaManager() {
                   <div className="flex flex-wrap items-center gap-2 mt-1">
                     {cat && <span className="text-[10px] text-muted-foreground">{cat.name}</span>}
                     {item.year && <span className="text-[10px] text-muted-foreground">{item.year}</span>}
-                    <span className="text-[10px] uppercase text-accent bg-accent/10 px-1.5 py-0.5">{item.type}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
