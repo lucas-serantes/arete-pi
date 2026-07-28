@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
   try {
     const { error } = await resend.emails.send({
-      from: "ARETÉ Web <onboarding@resend.dev>",
+      from: "ARETÉ Web <web@resend.arete-pi.com.ar>",
       to: recipient,
       replyTo: email.trim(),
       subject: `Nueva consulta (${subjectLabel}) — ${name.trim()} ${apellido.trim()}`,
