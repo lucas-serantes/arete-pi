@@ -92,24 +92,49 @@ export function AdminNormativaManager() {
       tags: form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
       published: form.published,
     }
-    if (editing) {
-      await supabase.from("normativa").update(payload).eq("id", editing)
-    } else {
-      await supabase.from("normativa").insert(payload)
-    }
+    const { data, error: saveError } = editing
+      ? await supabase.from("normativa").update(payload).eq("id", editing).select()
+      : await supabase.from("normativa").insert(payload).select()
+
     setSaving(false)
+
+    if (saveError) {
+      setError(saveError.message)
+      return
+    }
+    if (!data || data.length === 0) {
+      setError("No se pudo guardar: tu sesión puede haber vencido. Recargá la página e iniciá sesión de nuevo.")
+      return
+    }
+
     closeForm()
     load()
   }
 
   async function handleDelete(id: string) {
     if (!confirm("¿Eliminar este documento?")) return
-    await supabase.from("normativa").delete().eq("id", id)
+    const { data, error: deleteError } = await supabase.from("normativa").delete().eq("id", id).select()
+    if (deleteError) {
+      alert("No se pudo eliminar: " + deleteError.message)
+      return
+    }
+    if (!data || data.length === 0) {
+      alert("No se pudo eliminar: tu sesión puede haber vencido. Recargá la página e iniciá sesión de nuevo.")
+      return
+    }
     load()
   }
 
   async function togglePublished(item: Normativa) {
-    await supabase.from("normativa").update({ published: !item.published }).eq("id", item.id)
+    const { data, error: toggleError } = await supabase
+      .from("normativa")
+      .update({ published: !item.published })
+      .eq("id", item.id)
+      .select()
+    if (toggleError || !data || data.length === 0) {
+      alert("No se pudo actualizar: tu sesión puede haber vencido. Recargá la página e iniciá sesión de nuevo.")
+      return
+    }
     load()
   }
 
